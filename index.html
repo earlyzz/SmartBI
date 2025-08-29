@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBI - Portal Edukasi Bank Indonesia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" href="assets/images/icon.png" type="image/png">
+</head>
+<body class="main-background">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" onclick="showPage('beranda')">
+                <img src="assets/images/icon.png" alt="SmartBI Logo" class="nav-logo-img">
+                <span>SmartBI</span>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#beranda" onclick="showPage('beranda')"><i class="fas fa-home"></i> Beranda</a></li>
+                <li><a href="#info" onclick="showPage('info')"><i class="fas fa-info-circle"></i> Info</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        
+        <div id="beranda" class="page active">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <div class="hero-animation">
+                        <img src="assets/images/icon.png" alt="SmartBI Icon" class="main-icon-img">
+                        <h1 class="icon-text">SmartBI</h1>
+                    </div>
+                    <p class="hero-subtitle">Mari Torang Balajar Apa Itu CBP</p>
+                    <div class="hero-buttons vertical-buttons">
+                        <button class="btn-primary" onclick="showPage('anak-anak')">
+                            <i class="fas fa-child"></i> Anak-anak
+                        </button>
+                        <button class="btn-primary" onclick="showPage('remaja')">
+                            <i class="fas fa-user-graduate"></i> Remaja
+                        </button>
+                        <button class="btn-primary" onclick="showPage('info')">
+                            <i class="fas fa-info-circle"></i> Info
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="anak-anak" class="page">
+            <div class="content-container">
+                <div class="page-header">
+                    <img src="assets/images/logo-CBP.png" alt="Logo Cinta Bangga Paham" class="btn-icon">
+                    <p class="page-subtitle">Mari torang balajar apa itu cinta, bangga, paham rupiah!</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card" onclick="showPage('edukasi-anak')">
+                        <i class="fas fa-book-open"></i>
+                        <h3>Edukasi</h3>
+                        <p>Materi edukasi interaktif yang mudah dipahami.</p>
+                    </div>
+                    <div class="feature-card" onclick="showPage('game')">
+                        <i class="fas fa-gamepad"></i>
+                        <h3>Game Rupiah</h3>
+                        <p>Belajar mengenali uang dengan game yang menyenangkan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="remaja" class="page">
+            <div class="content-container">
+                <div class="page-header">
+                    <img src="assets/images/logo-CBP.png" alt="Logo Cinta Bangga Paham" class="btn-icon">
+                    <p class="page-subtitle">Mari torang balajar apa itu cinta, bangga, paham rupiah!</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card" onclick="showPage('edukasi-remaja')">
+                        <i class="fas fa-book-open"></i>                        
+                        <h3>Edukasi</h3>
+                        <p>Materi edukasi mendalam mengenai Cinta, Bangga, Paham Rupiah .</p>
+                    </div>
+                    <div class="feature-card" onclick="showPage('kuis')">
+                        <i class="fas fa-trophy"></i>
+                        <h3>Kuis</h3>
+                        <p>Uji pengetahuanmu dengan kuis interaktif yang menantang.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="edukasi-anak" class="page">
+            <div class="content-container">
+                <div class="back-button-container">
+                    <button class="btn-back" onclick="showPage('anak-anak')"><i class="fas fa-arrow-left"></i> Kembali</button>
+                </div>
+                <div class="page-header">
+                    <h1>🪙 Cinta, Bangga, Paham Rupiah</h1>
+                    <p class="page-subtitle">Materi belajar yang seru dan mudah dicerna.</p>
+                </div>
+                <div class="topic-content" id="topic-anak-content"></div>
+            </div>
+        </div>
+
+        <div id="game" class="page">
+            <div class="content-container">
+                <div class="back-button-container">
+                    <button class="btn-back" onclick="showPage('anak-anak')"><i class="fas fa-arrow-left"></i> Kembali</button>
+                </div>
+                <div class="page-header">
+                    <h1>🎮 Tebak Nilai Rupiah</h1>
+                    <p class="page-subtitle">Uji pengetahuanmu tentang pecahan uang Rupiah!</p>
+                </div>
+        
+                <div class="game-container">
+                    <div class="game-header">
+                        <div class="game-stats">
+                            <div>Skor: <span id="game-score">0</span></div>
+                            <div>Level: <span id="game-level">1</span></div>
+                            <div>Nyawa: <span id="game-lives">❤️❤️❤️</span></div>
+                        </div>
+                    </div>
+            
+                    <div class="game-area">
+                        <div class="money-card" id="money-card">
+                            <div class="money-image" id="money-image">
+                                <img src="" alt="Gambar uang Rupiah" id="money-image-img">
+                            </div>
+                            <div class="money-value" id="money-value">Rp ???</div>
+                        </div>
+                
+                        <div class="options-grid game-options-grid" id="game-options-grid">
+                        </div>
+                
+                        <div class="feedback" id="game-feedback"></div>
+                    </div>
+            
+                    <div class="game-instructions">
+                        <h3>📝 Cara Bermain:</h3>
+                        <ol>
+                            <li>Tebak nilai uang yang ditunjukkan</li>
+                            <li>Pilih jawaban dari 4 pilihan yang tersedia</li>
+                            <li>Setiap jawaban benar +10 poin</li>
+                            <li>Setiap level berisi 5 pertanyaan</li>
+                            <li>Kesalahan akan mengurangi nyawa</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="edukasi-remaja" class="page">
+            <div class="content-container">
+                <div class="back-button-container">
+                    <button class="btn-back" onclick="showPage('remaja')"><i class="fas fa-arrow-left"></i> Kembali</button>
+                </div>
+                <div class="page-header">
+                    <h1>🪙 Cinta, Bangga, Paham Rupiah</h1>
+                    <p class="page-subtitle">Pahami Cinta, Bangga, Paham Rupiah secara mendalam.</p>
+                </div>
+                <div class="topic-content" id="topic-remaja-content"></div>
+            </div>
+        </div>
+        
+        <div id="kuis" class="page">
+            <div class="content-container">
+                <div class="back-button-container">
+                    <button class="btn-back" onclick="showPage('remaja')"><i class="fas fa-arrow-left"></i> Kembali</button>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-header">
+                        <h1 id="quiz-title"></h1>
+                        <div class="quiz-progress">
+                            <span id="quiz-question-num">0</span> dari <span id="quiz-total">0</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="quiz-content" id="quiz-content">
+                        <div class="question-card">
+                            <h2 id="question-text"></h2>
+                            <div class="options-grid" id="options-grid">
+                            </div>
+                            <div class="explanation-box" id="explanation-box" style="display: none;">
+                                <h3>Penjelasan:</h3>
+                                <p id="explanation-text"></p>
+                            </div>
+                        </div>
+                
+                        <div class="quiz-actions">
+                            <button class="btn-quiz" id="next-btn" style="display: none;">
+                                <i class="fas fa-arrow-right"></i> Lanjut
+                            </button>
+                        </div>
+                    </div>
+                
+                    <div class="quiz-result" id="quiz-result" style="display: none;">
+                        <div class="result-animation">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h2>Selamat! 🎉</h2>
+                        <p>Skor Anda: <span id="final-score">0</span>/<span id="final-total">0</span></p>
+                        <div class="result-message" id="result-message"></div>
+                        <button class="btn-primary" onclick="restartQuiz()">
+                            <i class="fas fa-redo"></i> Ulangi Kuis
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="info" class="page">
+            <div class="content-container">
+                <div class="back-button-container">
+                    <button class="btn-back" onclick="showPage('beranda')"><i class="fas fa-arrow-left"></i> Kembali</button>
+                </div>
+                 <div class="about-content">
+                    <div class="mission-section">
+                        <div class="mission-card">
+                            <img src="assets/images/logo_bi.png" alt="Logo Bank Indonesia" style="height: 85px; margin-bottom: 1rem;">
+                            <h2>Kantor Perwakilan Bank Indonesia Maluku Utara</h2>
+                            <p>Kantor Perwakilan Bank Indonesia Provinsi Maluku Utara merupakan representasi resmi Bank Indonesia di wilayah Maluku Utara digunakan sebagai pusat kegiatan Bank Indonesia dalam melaksanakan tugas dan fungsinya di daerah.</p>
+                            <br>
+                            <p>Sejak 29 Juli 1976, kantor ini mulai beroperasi dengan status awal sebagai Kantor Kas Bank Indonesia. Seiring perkembangan, statusnya ditingkatkan menjadi Kantor Perwakilan yang mengelola berbagai kebijakan moneter, sistem pembayaran, serta pengelolaan uang rupiah di wilayah Maluku Utara.</p>
+                        </div>
+                    </div>
+                    <div class="mission-section">
+                        <div class="mission-card">
+                            <h3>Fungsi Utamanya:</h3>
+                            <ul class="function-list">
+                                <li>Melakukan edukasi dan sosialisasi kepada masyarakat, termasuk kampanye “Cinta, Bangga, dan Paham Rupiah”.</li>
+                                <li>Mengedarkan dan menjaga kualitas Rupiah di seluruh wilayah Maluku Utara.</li>
+                                <li>Memantau kondisi ekonomi daerah, inflasi, serta stabilitas sistem keuangan.</li>
+                                <li>Menjadi mitra strategis bagi pemerintah daerah, perbankan, dan pelaku ekonomi lokal.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="about-contact-info">
+                        <h2>Informasi Kontak</h2>
+                        <div class="contact-card">
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <p><strong>Alamat:</strong> Jl. Yos Sudarso No.1, Maliaro, Kec. Ternate Tengah, Kota Ternate, Maluku Utara</p>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <p><strong>Telepon:</strong> (0921) 3121217</p>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-clock"></i>
+                                <p><strong>Jam Operasional:</strong>
+                                    <br>Senin–Jumat: 07.40–16.45 WIB
+                                    <br>Minggu & kemungkinan Sabtu tutup
+                                </p>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-map"></i>
+                                <p><strong>Provinsi:</strong> Maluku Utara</p>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fab fa-instagram"></i>
+                                <p><strong>Instagram:</strong> bank_indonesia_malut</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="assets/images/icon.png" alt="SmartBI Logo" class="footer-logo-img">
+                <span>SmartBI</span>
+            </div>
+            <p>&copy; 2025 Portal Edukasi SmartBI. Mencerdaskan Bangsa melalui Literasi Keuangan.</p>
+            <div class="footer-links">
+                <a href="#beranda" onclick="showPage('beranda')">Beranda</a>
+                <a href="#info" onclick="showPage('info')">Info</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
